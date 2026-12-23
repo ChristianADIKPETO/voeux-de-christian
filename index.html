@@ -696,7 +696,7 @@
         function initGoogleButton() {
           if (googleTried) return;
           googleTried = true;
-          if (!GOOGLE_CLIENT_ID || GOOGLE_CLIENT_ID === "119934608774-g983n4er1bgsmn0m5s6h8benprg11foo.apps.googleusercontent.com") { hideGoogle(); return; }
+          if (!GOOGLE_CLIENT_ID || GOOGLE_CLIENT_ID.indexOf("REMPLACER") === 0) { hideGoogle(); return; }
           var timer = setTimeout(hideGoogle, 6000);
           var script = document.createElement("script");
           script.src = "https://accounts.google.com/gsi/client";
