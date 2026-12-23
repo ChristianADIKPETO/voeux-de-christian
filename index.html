@@ -302,6 +302,14 @@
       .visitor-medallion img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;border:3px solid #fff8e8}
       .visitor-medallion figcaption{margin-top:6px;font-size:.95rem;font-weight:600;color:#8a5a08}
 
+      .sender-credit { margin-top: 10px; font-size: .88rem; color: rgba(232,220,195,.62); }
+      .sender-credit[hidden] { display: none; }
+      .create-gift { margin-bottom: 26px; padding-bottom: 24px; border-bottom: 1px solid rgba(255,217,122,.22); }
+      .create-gift h3 { margin: 0 0 10px; color: var(--gold-soft); font-size: 1.15rem; }
+      .create-gift .photo-check { display: flex; align-items: center; gap: 10px; margin-top: 14px; cursor: pointer; }
+      .create-gift .photo-check[hidden] { display: none; }
+      .create-gift .photo-check input { width: auto; accent-color: var(--gold); transform: scale(1.25); }
+      .create-gift .wa-share { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
       footer { position: relative; z-index: 2; text-align: center; padding: 34px 20px 26px; color: rgba(232, 220, 195, 0.75); font-size: 0.95rem; }
       footer .heart { color: #ff8a80; }
 
@@ -451,15 +459,20 @@
         <button class="open-btn" id="openBtn" type="button">🎁&nbsp; Ouvrir mon cadeau</button>
         <p class="hint">Touche le cadeau pour découvrir ce qu'il contient…</p>
         <button class="not-me" id="notMeBtn" type="button" hidden>Ce n'est pas moi, changer de prénom</button>
+        <div><button class="not-me" id="createGiftBtnTop" type="button">🎁 Créer mon cadeau à partager</button></div>
       </section>
 
       <!-- ===== Scène 2 : la carte de vœux ===== -->
       <section class="scene-card" id="sceneCard" hidden aria-label="Carte de vœux de Christian">
         <article class="card">
           <div class="medallions">
-          <div class="medallion">
+          <div class="medallion" id="defaultMedallion">
             <img src="data:image/jpeg;base64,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" alt="Photo de Christian ADIKPETO" width="118" height="118" />
           </div>
+            <figure class="visitor-medallion sender-medallion" id="senderPhotoBox" hidden>
+              <div class="ring"><img id="senderPhoto" alt="" width="118" height="118" referrerpolicy="no-referrer" /></div>
+              <figcaption id="senderPhotoName"></figcaption>
+            </figure>
             <figure class="visitor-medallion" id="visitorPhotoBox" hidden>
               <div class="ring"><img id="visitorPhoto" alt="" width="118" height="118" referrerpolicy="no-referrer" /></div>
               <figcaption id="visitorPhotoName"></figcaption>
@@ -492,12 +505,13 @@
           <p class="cd-done" id="cdDone" hidden>🎉 Nous y sommes&nbsp;: très belle année 2027&nbsp;!</p>
 
           <div class="signature">
-            <div class="sig-script">Christian</div>
-            <div class="sig-name">Christian ADIKPETO</div>
+            <div class="sig-script" id="sigScript">Christian</div>
+            <div class="sig-name" id="sigName">Christian ADIKPETO</div>
           </div>
 
           <div class="card-actions">
-            <button class="btn-solid" id="fireworksBtn" type="button">✨ Encore des feux d'artifice</button>
+            <button class="btn-solid" id="createGiftBtn" type="button">🎁 Créer mon cadeau à partager</button>
+            <button class="btn-ghost" id="fireworksBtn" type="button">✨ Encore des feux d'artifice</button>
             <button class="btn-ghost" id="musicBtn" type="button" aria-pressed="true">🔊 Musique : activée</button>
             <button class="btn-ghost" id="replayBtn" type="button">↺ Revoir l'animation</button>
           </div>
@@ -509,6 +523,23 @@
       <details class="personalize" id="personalize">
         <summary>Personnaliser pour un contact</summary>
         <div class="body">
+          <div class="create-gift" id="createGift">
+            <h3>🎁 Créer mon cadeau à partager</h3>
+            <p>À ton tour d'offrir ce cadeau : ton lien personnel affichera ton prénom comme expéditeur, par exemple « Prince t'a préparé un cadeau ».</p>
+            <label for="createName">Ton prénom</label>
+            <input id="createName" type="text" maxlength="30" placeholder="Ex. : Prince" autocomplete="given-name" autocapitalize="words" />
+            <label class="photo-check" id="createPhotoRow" hidden>
+              <input id="createPhotoCheck" type="checkbox" checked />
+              <span>Ajouter ma photo au lien</span>
+            </label>
+            <code class="suffix-chip" id="createLink">?de=TonPrénom</code>
+            <div class="row">
+              <a class="btn-gold wa-share" id="createWhatsApp" href="https://wa.me/?text=" target="_blank" rel="noopener">Partager sur WhatsApp</a>
+              <button class="btn-outline" id="createCopyBtn" type="button">Copier le lien</button>
+              <button class="btn-outline" id="createShareBtn" type="button" hidden>Partager…</button>
+            </div>
+            <p class="copy-feedback" id="createFeedback" role="status" aria-live="polite"></p>
+          </div>
           <p id="personalizeIntro">
             Écris le prénom de ton contact&nbsp;: son lien personnalisé se génère tout seul,
             prêt à copier ou à partager. Il verra son prénom dès l'ouverture de la page.
@@ -526,7 +557,9 @@
       </details>
     </main>
 
-    <footer>Fait avec le <span class="heart">♥</span> à Cotonou — Noël 2026</footer>
+    <footer>Fait avec le <span class="heart">♥</span> à Cotonou — Noël 2026
+      <div class="sender-credit" id="senderCredit" hidden>Carte créée avec le site de vœux de Christian</div>
+    </footer>
 
     <canvas id="fx" aria-hidden="true"></canvas>
 
@@ -546,12 +579,46 @@
         var params = new URLSearchParams(window.location.search);
         var currentName = cleanName(params.get("pour") || params.get("prenom") || "");
 
+        /* ---------- expéditeur (?de=Prénom&photo=URL) ---------- */
+        function validPhotoUrl(raw) {
+          if (!raw || String(raw).length > 2048) return "";
+          try {
+            var u = new URL(String(raw).trim());
+            if (u.protocol !== "https:" || !u.hostname || u.username || u.password) return "";
+            return u.href;
+          } catch (err) { return ""; }
+        }
+        var DEFAULT_SENDER = "Christian";
+        var senderName = cleanVisitorName(params.get("de") || "");
+        var senderPhoto = validPhotoUrl(params.get("photo") || "");
+        var isCustomSender = !!senderName && senderName.toLocaleLowerCase("fr") !== DEFAULT_SENDER.toLocaleLowerCase("fr");
+        if (!isCustomSender) { senderName = DEFAULT_SENDER; senderPhoto = ""; }
+        function applySender() {
+          document.getElementById("welcomeTitle").textContent = senderName + " t'a préparé un cadeau 🎁";
+          document.getElementById("sigScript").textContent = isCustomSender ? senderName : "Christian";
+          document.getElementById("sigName").textContent = isCustomSender ? senderName : "Christian ADIKPETO";
+          document.getElementById("senderCredit").hidden = !isCustomSender;
+          document.getElementById("defaultMedallion").hidden = isCustomSender;
+          var box = document.getElementById("senderPhotoBox");
+          var img = document.getElementById("senderPhoto");
+          if (isCustomSender && senderPhoto) {
+            img.onerror = function () { box.hidden = true; };
+            img.src = senderPhoto;
+            img.alt = "Photo de " + senderName;
+            document.getElementById("senderPhotoName").textContent = senderName;
+            box.hidden = false;
+          } else {
+            box.hidden = true;
+            img.removeAttribute("src");
+          }
+        }
+
         var greeting = document.getElementById("greeting");
         var cardTitle = document.getElementById("cardTitle");
         function applyName(name) {
           currentName = name;
           greeting.textContent = "";
-          greeting.appendChild(document.createTextNode("Christian t'a préparé un cadeau"));
+          greeting.appendChild(document.createTextNode(senderName + " t'a préparé un cadeau"));
           if (name) {
             greeting.appendChild(document.createTextNode(", "));
             var span = document.createElement("span");
@@ -570,9 +637,10 @@
           }
           cardTitle.appendChild(document.createTextNode(" !"));
           document.title = name
-            ? "Un cadeau pour " + name + " — Vœux de Christian"
-            : "Vœux de Christian — Joyeux Noël et Bonne année 2027";
+            ? "Un cadeau pour " + name + " — Vœux de " + senderName
+            : "Vœux de " + senderName + " — Joyeux Noël et Bonne année 2027";
         }
+        applySender();
         applyName(currentName);
 
         /* ---------- accueil du visiteur : prénom manuel + Google (option) ---------- */
@@ -629,6 +697,10 @@
           applyName(name);
           showVisitorPhoto(name, photo);
           notMeBtn.hidden = !name;
+          var createNameEl = document.getElementById("createName");
+          if (createNameEl) createNameEl.value = name || "";
+          try { refreshCreateLink(); } catch (err) {}
+          try { refreshChip(); } catch (err) {}
           welcome.classList.remove("show");
           document.body.style.overflow = "";
           setTimeout(function () { welcome.hidden = true; }, 460);
@@ -664,6 +736,9 @@
           showVisitorPhoto("", "");
           notMeBtn.hidden = true;
           visitorInput.value = "";
+          var cn2 = document.getElementById("createName");
+          if (cn2) cn2.value = "";
+          try { refreshCreateLink(); } catch (err) {}
           welcomeError.textContent = "";
           window.scrollTo({ top: 0, behavior: "auto" });
           openWelcome();
@@ -1078,8 +1153,26 @@
           return loc.origin + loc.pathname;
         }
         var baseUrl = pageBaseUrl();
+        function effectiveSender() {
+          if (isCustomSender) return { name: senderName, photo: senderPhoto };
+          var stored = loadVisitor();
+          if (stored && stored.name && stored.name.toLocaleLowerCase("fr") !== DEFAULT_SENDER.toLocaleLowerCase("fr")) {
+            return { name: stored.name, photo: validPhotoUrl(stored.photo || "") };
+          }
+          return null;
+        }
+        function buildSenderLink(name, photo) {
+          var suffix = "?de=" + encodeURIComponent(name || "TonPrénom");
+          var valid = validPhotoUrl(photo || "");
+          if (name && valid) suffix += "&photo=" + encodeURIComponent(valid);
+          return baseUrl ? baseUrl + suffix : suffix;
+        }
         function linkFor(name) {
-          var suffix = "?pour=" + encodeURIComponent(name || "Prénom");
+          var sender = effectiveSender();
+          var suffix = sender
+            ? "?de=" + encodeURIComponent(sender.name) + "&pour=" + encodeURIComponent(name || "Prénom")
+              + (sender.photo ? "&photo=" + encodeURIComponent(sender.photo) : "")
+            : "?pour=" + encodeURIComponent(name || "Prénom");
           return baseUrl ? baseUrl + suffix : suffix;
         }
         if (!baseUrl) {
@@ -1105,8 +1198,8 @@
             return;
           }
           navigator.share({
-            title: "Vœux de Christian",
-            text: "🎁 " + name + ", Christian t'a préparé un cadeau de Noël ! Ouvre-le ici :",
+            title: "Vœux de " + senderName,
+            text: "🎁 " + name + ", " + (effectiveSender() ? effectiveSender().name : senderName) + " t'a préparé un cadeau de Noël ! Ouvre-le ici :",
             url: linkFor(name)
           }).catch(function () { /* partage annulé : rien à signaler */ });
         });
@@ -1140,6 +1233,80 @@
           catch (err) { copyFeedback.textContent = "Copie ce texte à la main : " + text; }
           ta.remove();
         }
+
+        /* ---------- créer mon cadeau à partager ---------- */
+        var createNameInput = document.getElementById("createName");
+        var createPhotoRow = document.getElementById("createPhotoRow");
+        var createPhotoCheck = document.getElementById("createPhotoCheck");
+        var createLinkEl = document.getElementById("createLink");
+        var createWhatsApp = document.getElementById("createWhatsApp");
+        var createFeedback = document.getElementById("createFeedback");
+        var createShareBtn = document.getElementById("createShareBtn");
+        function storedPhotoFor(name) {
+          var stored = loadVisitor();
+          if (stored && stored.name === name) return validPhotoUrl(stored.photo || "");
+          return "";
+        }
+        function refreshCreateLink() {
+          var name = cleanVisitorName(createNameInput.value);
+          var photo = name ? storedPhotoFor(name) : "";
+          createPhotoRow.hidden = !photo;
+          var link = buildSenderLink(name, photo && createPhotoCheck.checked ? photo : "");
+          createLinkEl.textContent = link;
+          createWhatsApp.href = "https://wa.me/?text=" + encodeURIComponent("Je t'ai préparé un cadeau 🎁 Ouvre-le : " + link);
+          createShareBtn.hidden = !(navigator.share && baseUrl);
+          return { name: name, link: link };
+        }
+        function prefillCreate() {
+          var stored = loadVisitor();
+          if (stored && stored.name && !createNameInput.value) createNameInput.value = stored.name;
+          refreshCreateLink();
+        }
+        function openCreatePanel() {
+          prefillCreate();
+          var panel = document.getElementById("personalize");
+          panel.open = true;
+          document.getElementById("createGift").scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+          if (!cleanVisitorName(createNameInput.value)) {
+            setTimeout(function () { createNameInput.focus({ preventScroll: true }); }, reduced ? 0 : 450);
+          }
+        }
+        document.getElementById("createGiftBtn").addEventListener("click", openCreatePanel);
+        document.getElementById("createGiftBtnTop").addEventListener("click", openCreatePanel);
+        createNameInput.addEventListener("input", function () { createFeedback.textContent = ""; refreshCreateLink(); });
+        createPhotoCheck.addEventListener("change", refreshCreateLink);
+        function requireCreateName() {
+          var r = refreshCreateLink();
+          if (!r.name) {
+            createFeedback.textContent = "Écris d'abord ton prénom 🙂";
+            createNameInput.focus();
+            return null;
+          }
+          return r;
+        }
+        createWhatsApp.addEventListener("click", function (e) {
+          if (!requireCreateName()) e.preventDefault();
+        });
+        document.getElementById("createCopyBtn").addEventListener("click", function () {
+          var r = requireCreateName();
+          if (!r) return;
+          function done() { createFeedback.textContent = "Lien copié !"; }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(r.link).then(done, function () { fallbackCopy(r.link, done); });
+          } else {
+            fallbackCopy(r.link, done);
+          }
+        });
+        createShareBtn.addEventListener("click", function () {
+          var r = requireCreateName();
+          if (!r) return;
+          navigator.share({
+            title: "Vœux de " + r.name,
+            text: "Je t'ai préparé un cadeau 🎁 Ouvre-le :",
+            url: r.link
+          }).catch(function () { /* partage annulé */ });
+        });
+        prefillCreate();
 
         document.getElementById("previewBtn").addEventListener("click", function () {
           var name = cleanName(nameInput.value);
