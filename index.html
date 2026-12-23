@@ -1,0 +1,922 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="Christian ADIKPETO t'a préparé un cadeau de Noël et ses vœux pour la nouvelle année 2027, depuis Cotonou." />
+    <link rel="icon" href="data:," />
+    <title>Vœux de Christian — Joyeux Noël et Bonne année 2027</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Jost:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --night-1: #120e2e;
+        --night-2: #241145;
+        --night-3: #3a1650;
+        --gold: #f2c14e;
+        --gold-soft: #ffd97a;
+        --cream: #fff6e3;
+        --cream-dim: #e8dcc3;
+        --red: #d64541;
+        --green: #2e9e6b;
+        --card: rgba(255, 248, 232, 0.97);
+        --ink: #33241a;
+        --ink-dim: #6b5540;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; overflow-x: clip; }
+      body {
+        margin: 0;
+        min-height: 100svh;
+        font-family: "Jost", system-ui, -apple-system, sans-serif;
+        color: var(--cream);
+        background:
+          radial-gradient(1100px 520px at 85% -10%, rgba(242, 193, 78, 0.20), transparent 60%),
+          radial-gradient(900px 600px at 8% 12%, rgba(214, 69, 65, 0.16), transparent 60%),
+          radial-gradient(800px 700px at 50% 115%, rgba(46, 158, 107, 0.14), transparent 62%),
+          linear-gradient(180deg, var(--night-1) 0%, var(--night-2) 46%, var(--night-3) 100%);
+        background-attachment: fixed;
+        overflow-x: clip;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button, summary, input { min-height: 44px; font-family: inherit; }
+      button { cursor: pointer; }
+      :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 8px; }
+
+      /* ---------- couches de fond ---------- */
+      #fx { position: fixed; inset: 0; z-index: 3; pointer-events: none; }
+      .bokeh { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; max-width: 100vw; }
+      .bokeh i {
+        position: absolute; border-radius: 50%;
+        filter: blur(2px); opacity: 0.5;
+        animation: drift 14s ease-in-out infinite alternate;
+      }
+      @keyframes drift { from { transform: translateY(0); } to { transform: translateY(-26px); } }
+      .gold-dust { position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; max-width: 100vw; }
+      .gold-dust i {
+        position: absolute; top: -12px; border-radius: 50%;
+        background: radial-gradient(circle, #ffe9b0 0%, rgba(242,193,78,0) 70%);
+        animation: fall linear infinite;
+      }
+      @keyframes fall {
+        0% { transform: translate3d(0, -4vh, 0); opacity: 0; }
+        12% { opacity: 0.9; }
+        88% { opacity: 0.7; }
+        100% { transform: translate3d(4vw, 106vh, 0); opacity: 0; }
+      }
+      .skyline {
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 0;
+        width: 100%; height: min(30vh, 230px);
+        pointer-events: none; opacity: 0.92;
+      }
+
+      /* ---------- guirlande ---------- */
+      .garland { position: relative; z-index: 2; width: 100%; height: 114px; pointer-events: none; overflow: hidden; }
+      .garland svg { width: 100%; height: 100%; display: block; overflow: visible; }
+      .bulb { animation: twinkle 1.9s ease-in-out infinite alternate; transform-origin: center; transform-box: fill-box; }
+      @keyframes twinkle { from { opacity: 0.45; } to { opacity: 1; } }
+
+      main { position: relative; z-index: 2; max-width: 680px; margin: 0 auto; padding: 0 20px 40px; }
+
+      /* ---------- scène cadeau ---------- */
+      .scene-gift { text-align: center; padding-top: 6px; }
+      .place {
+        margin: 0; font-size: 1.05rem; letter-spacing: 0.14em; text-transform: uppercase;
+        color: var(--gold-soft); font-weight: 500;
+      }
+      .place::before, .place::after { content: "✦"; margin: 0 10px; color: var(--gold); font-size: 0.8em; }
+      h1.greeting {
+        margin: 14px auto 10px; max-width: 560px;
+        font-size: clamp(1.9rem, 7.2vw, 3rem); line-height: 1.18; font-weight: 600;
+        text-wrap: balance;
+      }
+      h1.greeting .name { color: var(--gold-soft); white-space: nowrap; }
+      .sub { margin: 0 auto; max-width: 440px; font-size: 1.08rem; line-height: 1.55; color: var(--cream-dim); }
+
+      .gift-wrap { position: relative; width: min(300px, 74vw); margin: 34px auto 8px; }
+      .gift-glow {
+        position: absolute; inset: -16% -13%;
+        background: radial-gradient(circle at 50% 55%, rgba(255, 205, 92, 0.42), rgba(255, 205, 92, 0) 65%);
+        animation: pulse 2.6s ease-in-out infinite;
+        pointer-events: none;
+      }
+      @keyframes pulse { 0%, 100% { opacity: 0.65; transform: scale(1); } 50% { opacity: 1; transform: scale(1.07); } }
+      .rays {
+        position: absolute; inset: -30% -13%; border-radius: 50%; pointer-events: none; opacity: 0;
+        background: repeating-conic-gradient(from 0deg, rgba(255, 217, 122, 0.35) 0deg 7deg, transparent 7deg 18deg);
+        -webkit-mask-image: radial-gradient(circle, #000 0%, transparent 68%);
+        mask-image: radial-gradient(circle, #000 0%, transparent 68%);
+      }
+      button.gift {
+        position: relative; display: block; width: 100%; padding: 0;
+        background: none; border: 0; -webkit-tap-highlight-color: transparent;
+      }
+      button.gift svg { width: 100%; height: auto; display: block; overflow: visible; }
+      .gift-bob { animation: bob 2.8s ease-in-out infinite; transform-origin: 50% 88%; }
+      @keyframes bob {
+        0%, 100% { transform: translateY(0) rotate(0deg); }
+        30% { transform: translateY(-7px) rotate(-1.4deg); }
+        55% { transform: translateY(0) rotate(0deg); }
+        75% { transform: translateY(-4px) rotate(1.2deg); }
+      }
+      .lid { transition: transform 0.85s cubic-bezier(0.2, 0.9, 0.3, 1.15), opacity 0.7s ease; transform-origin: 50% 50%; }
+      .inner-light { opacity: 0; transition: opacity 0.5s ease 0.15s; }
+      .scene-gift.opening .gift-bob { animation: none; }
+      .scene-gift.opening .lid { transform: translate(-58px, -118px) rotate(-32deg); opacity: 0; }
+      .scene-gift.opening .inner-light { opacity: 1; }
+      .scene-gift.opening .rays { animation: rays-out 1.15s ease-out forwards; }
+      @keyframes rays-out {
+        0% { opacity: 0; transform: scale(0.45) rotate(0deg); }
+        35% { opacity: 1; }
+        100% { opacity: 0; transform: scale(1.25) rotate(26deg); }
+      }
+      .burst-star {
+        position: absolute; left: 50%; top: 42%; z-index: 4;
+        color: var(--gold-soft); pointer-events: none; line-height: 1;
+        text-shadow: 0 0 10px rgba(255, 205, 92, 0.9);
+      }
+      .gift-shadow {
+        width: 62%; height: 20px; margin: 2px auto 0; border-radius: 50%;
+        background: radial-gradient(ellipse, rgba(0,0,0,0.5), transparent 70%);
+      }
+      .open-btn {
+        margin-top: 26px; padding: 14px 34px; border: 0; border-radius: 999px;
+        font-size: 1.12rem; font-weight: 600; letter-spacing: 0.02em; color: #3d2405;
+        background: linear-gradient(180deg, #ffe08a, var(--gold) 55%, #d99a26);
+        box-shadow: 0 10px 26px rgba(242, 193, 78, 0.35), inset 0 1px 0 rgba(255,255,255,0.65);
+        transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.4s ease;
+      }
+      .open-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(242, 193, 78, 0.45), inset 0 1px 0 rgba(255,255,255,0.65); }
+      .open-btn:active { transform: translateY(0) scale(0.98); }
+      .hint { margin: 14px 0 0; font-size: 0.95rem; color: var(--cream-dim); }
+      .scene-gift.opening .open-btn, .scene-gift.opening .hint { opacity: 0; pointer-events: none; }
+
+      /* ---------- carte de vœux ---------- */
+      .scene-card { margin-top: 44px; }
+      .scene-card[hidden] { display: none; }
+      .card {
+        position: relative; background: var(--card); color: var(--ink);
+        border-radius: 26px; padding: 44px 30px 36px; text-align: center;
+        box-shadow: 0 30px 70px rgba(5, 2, 24, 0.55), inset 0 0 0 1px rgba(217, 154, 38, 0.35);
+        opacity: 0; transform: translateY(36px) scale(0.97);
+      }
+      .card::before {
+        content: ""; position: absolute; inset: 10px; border-radius: 19px;
+        border: 1.5px solid rgba(217, 154, 38, 0.45); pointer-events: none;
+      }
+      .scene-card.show .card { animation: card-in 0.9s cubic-bezier(0.2, 0.85, 0.3, 1.1) forwards; }
+      @keyframes card-in { to { opacity: 1; transform: translateY(0) scale(1); } }
+      .medallion {
+        width: 118px; height: 118px; margin: -6px auto 6px; border-radius: 50%;
+        padding: 5px; background: conic-gradient(from 210deg, #d99a26, #ffe08a, #d99a26, #b97e14, #ffe08a, #d99a26);
+        box-shadow: 0 12px 28px rgba(120, 74, 10, 0.35);
+      }
+      .medallion img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; border: 3px solid #fff8e8; }
+      .script {
+        font-family: "Great Vibes", cursive; font-weight: 400;
+        font-size: clamp(2.7rem, 11vw, 4rem); line-height: 1.15; margin: 8px 0 2px;
+        color: #a8322d;
+      }
+      .script .name { color: #1e7a4c; }
+      .card p.message {
+        margin: 16px auto 0; max-width: 500px;
+        font-size: 1.13rem; line-height: 1.68; color: var(--ink);
+        text-wrap: pretty;
+      }
+      .ornament { display: flex; align-items: center; gap: 14px; max-width: 340px; margin: 30px auto 4px; color: #c98f1d; }
+      .ornament::before, .ornament::after { content: ""; flex: 1; height: 1.5px; background: linear-gradient(90deg, transparent, #d9a83e, transparent); }
+      .ornament span { font-size: 1rem; letter-spacing: 0.5em; }
+      .newyear { font-family: "Great Vibes", cursive; font-size: clamp(2.3rem, 9.5vw, 3.4rem); line-height: 1.2; margin: 10px 0 0; color: #8a5a08; }
+      .newyear strong { font-family: "Jost", sans-serif; font-weight: 600; font-size: 0.82em; letter-spacing: 0.04em; color: #a8322d; }
+      .countdown-label { margin: 12px 0 0; font-size: 1rem; color: var(--ink-dim); }
+      .countdown { display: flex; justify-content: center; gap: 8px; margin-top: 14px; max-width: 380px; margin-left: auto; margin-right: auto; }
+      .cd-cell {
+        flex: 1 1 0; min-width: 0; max-width: 86px; padding: 12px 4px 9px; border-radius: 16px;
+        background: linear-gradient(180deg, #2c1750, #1a0f38); color: var(--cream);
+        box-shadow: 0 10px 22px rgba(26, 15, 56, 0.35), inset 0 1px 0 rgba(255, 217, 122, 0.4);
+      }
+      .cd-num { display: block; font-size: 1.85rem; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; color: var(--gold-soft); }
+      .cd-unit { display: block; margin-top: 5px; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cream-dim); }
+      .cd-done { margin: 16px auto 0; font-size: 1.2rem; font-weight: 600; color: #1e7a4c; }
+      .signature { margin-top: 34px; }
+      .signature .sig-script { font-family: "Great Vibes", cursive; font-size: 2.6rem; line-height: 1.1; color: #33241a; }
+      .signature .sig-name { margin-top: 2px; font-size: 0.92rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--ink-dim); font-weight: 600; }
+      .card-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 30px; }
+      .btn-ghost, .btn-solid {
+        padding: 12px 24px; border-radius: 999px; font-size: 1.02rem; font-weight: 600;
+        transition: transform 0.18s ease, background 0.18s ease;
+      }
+      .btn-solid { border: 0; color: #fff8e8; background: linear-gradient(180deg, #e0564f, #b8322d); box-shadow: 0 10px 24px rgba(184, 50, 45, 0.35); }
+      .btn-ghost { border: 2px solid rgba(138, 90, 8, 0.5); color: #8a5a08; background: transparent; }
+      .btn-solid:hover, .btn-ghost:hover { transform: translateY(-2px); }
+      .btn-solid:active, .btn-ghost:active { transform: scale(0.98); }
+      .sky-hint { margin: 18px 0 0; text-align: center; font-size: 0.95rem; color: var(--cream-dim); }
+
+      /* ---------- personnaliser ---------- */
+      .personalize {
+        margin: 54px auto 0; max-width: 560px; border-radius: 20px;
+        background: rgba(18, 12, 44, 0.72); border: 1px solid rgba(255, 217, 122, 0.28);
+        backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      }
+      .personalize summary {
+        padding: 16px 22px; font-size: 1.02rem; font-weight: 600; color: var(--gold-soft);
+        cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      }
+      .personalize summary::-webkit-details-marker { display: none; }
+      .personalize summary::after { content: "＋"; font-size: 1.2rem; color: var(--gold); }
+      .personalize[open] summary::after { content: "－"; }
+      .personalize .body { padding: 2px 22px 22px; }
+      .personalize p { margin: 0 0 14px; font-size: 0.98rem; line-height: 1.55; color: var(--cream-dim); }
+      .personalize label { display: block; font-size: 0.92rem; font-weight: 600; letter-spacing: 0.04em; margin-bottom: 7px; color: var(--cream); }
+      .personalize input {
+        width: 100%; padding: 12px 16px; border-radius: 14px; font-size: 1.05rem;
+        border: 1.5px solid rgba(255, 217, 122, 0.4); background: rgba(255, 248, 232, 0.08); color: var(--cream);
+      }
+      .personalize input::placeholder { color: rgba(232, 220, 195, 0.55); }
+      .suffix-chip {
+        display: block; margin-top: 14px; padding: 12px 16px; border-radius: 14px;
+        background: rgba(0, 0, 0, 0.35); border: 1px dashed rgba(255, 217, 122, 0.45);
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 1rem; color: var(--gold-soft); word-break: break-all; text-align: center;
+      }
+      .personalize .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+      .btn-gold {
+        flex: 1 1 200px; padding: 12px 20px; border: 0; border-radius: 999px;
+        font-size: 1rem; font-weight: 600; color: #3d2405;
+        background: linear-gradient(180deg, #ffe08a, var(--gold) 55%, #d99a26);
+      }
+      .btn-outline {
+        flex: 1 1 200px; padding: 12px 20px; border-radius: 999px; font-size: 1rem; font-weight: 600;
+        border: 2px solid rgba(255, 217, 122, 0.55); color: var(--gold-soft); background: transparent;
+      }
+      .btn-gold:active, .btn-outline:active { transform: scale(0.98); }
+      .copy-feedback { min-height: 1.4em; margin: 12px 0 0 !important; text-align: center; color: #8fe3b4 !important; font-weight: 600; }
+
+      footer { position: relative; z-index: 2; text-align: center; padding: 34px 20px 26px; color: rgba(232, 220, 195, 0.75); font-size: 0.95rem; }
+      footer .heart { color: #ff8a80; }
+
+      @media (max-width: 420px) {
+        main { padding: 0 16px 32px; }
+        .card { padding: 38px 20px 30px; }
+        .cd-num { font-size: 1.55rem; }
+        .cd-unit { font-size: 0.68rem; letter-spacing: 0.06em; }
+        .garland { height: 72px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+        .card { opacity: 1; transform: none; }
+        .gold-dust, .bokeh { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bokeh" id="bokeh" aria-hidden="true"></div>
+    <div class="gold-dust" id="goldDust" aria-hidden="true"></div>
+
+    <!-- Silhouette de Cotonou la nuit : immeubles, palmiers, lagune -->
+    <svg class="skyline" viewBox="0 0 1440 230" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1b1140" stop-opacity="0.55"/>
+          <stop offset="1" stop-color="#0d0824" stop-opacity="0.96"/>
+        </linearGradient>
+      </defs>
+      <g fill="url(#skyGrad)">
+        <rect x="0" y="196" width="1440" height="34"/>
+        <rect x="30" y="128" width="74" height="76"/><rect x="118" y="98" width="58" height="106"/>
+        <rect x="190" y="142" width="88" height="62"/><rect x="292" y="84" width="52" height="120"/>
+        <rect x="356" y="122" width="96" height="82"/><rect x="466" y="104" width="60" height="100"/>
+        <rect x="540" y="148" width="104" height="56"/><rect x="658" y="92" width="56" height="112"/>
+        <rect x="728" y="130" width="92" height="74"/><rect x="834" y="110" width="64" height="94"/>
+        <rect x="912" y="144" width="100" height="60"/><rect x="1026" y="88" width="54" height="116"/>
+        <rect x="1094" y="124" width="90" height="80"/><rect x="1198" y="106" width="62" height="98"/>
+        <rect x="1274" y="140" width="96" height="64"/><rect x="1382" y="118" width="58" height="86"/>
+      </g>
+      <g fill="#ffd97a" opacity="0.85">
+        <rect x="52" y="146" width="9" height="12"/><rect x="76" y="168" width="9" height="12"/>
+        <rect x="134" y="118" width="9" height="12"/><rect x="152" y="146" width="9" height="12"/>
+        <rect x="214" y="160" width="9" height="12"/><rect x="308" y="104" width="9" height="12"/>
+        <rect x="382" y="142" width="9" height="12"/><rect x="416" y="166" width="9" height="12"/>
+        <rect x="486" y="126" width="9" height="12"/><rect x="572" y="164" width="9" height="12"/>
+        <rect x="676" y="114" width="9" height="12"/><rect x="692" y="150" width="9" height="12"/>
+        <rect x="758" y="150" width="9" height="12"/><rect x="856" y="132" width="9" height="12"/>
+        <rect x="944" y="160" width="9" height="12"/><rect x="1044" y="110" width="9" height="12"/>
+        <rect x="1122" y="146" width="9" height="12"/><rect x="1220" y="128" width="9" height="12"/>
+        <rect x="1304" y="158" width="9" height="12"/><rect x="1400" y="140" width="9" height="12"/>
+      </g>
+      <g stroke="#0d0824" stroke-width="7" stroke-linecap="round" fill="none">
+        <path d="M250 204 Q244 158 232 128"/>
+        <path d="M232 128 Q206 108 182 116"/><path d="M232 128 Q214 100 192 96"/>
+        <path d="M232 128 Q236 98 254 88"/><path d="M232 128 Q258 106 282 112"/>
+        <path d="M232 128 Q252 124 268 136"/>
+        <path d="M1170 204 Q1176 156 1188 126"/>
+        <path d="M1188 126 Q1162 106 1138 114"/><path d="M1188 126 Q1172 98 1150 94"/>
+        <path d="M1188 126 Q1192 96 1210 86"/><path d="M1188 126 Q1214 104 1238 110"/>
+        <path d="M1188 126 Q1208 122 1224 134"/>
+      </g>
+      <g fill="#ffd97a" opacity="0.35">
+        <ellipse cx="180" cy="216" rx="90" ry="3"/><ellipse cx="560" cy="222" rx="120" ry="3"/>
+        <ellipse cx="960" cy="215" rx="100" ry="3"/><ellipse cx="1300" cy="221" rx="110" ry="3"/>
+      </g>
+    </svg>
+
+    <div class="garland" aria-hidden="true">
+      <svg id="garlandSvg" viewBox="0 0 1440 110" preserveAspectRatio="xMidYMin slice"></svg>
+    </div>
+
+    <main>
+      <!-- ===== Scène 1 : le cadeau fermé ===== -->
+      <section class="scene-gift" id="sceneGift" aria-label="Ton cadeau de Noël">
+        <p class="place">Noël à Cotonou</p>
+        <h1 class="greeting" id="greeting">Christian t'a préparé un cadeau</h1>
+        <p class="sub">Un petit cadeau de fin d'année, préparé rien que pour toi, avec le cœur.</p>
+
+        <div class="gift-wrap" id="giftWrap">
+          <div class="gift-glow" aria-hidden="true"></div>
+          <div class="rays" aria-hidden="true"></div>
+          <button class="gift" id="giftBtn" type="button" aria-label="Ouvrir mon cadeau">
+            <svg viewBox="0 0 280 260" role="img" aria-hidden="true">
+              <defs>
+                <linearGradient id="boxGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#e0564f"/><stop offset="1" stop-color="#a52a26"/>
+                </linearGradient>
+                <linearGradient id="lidGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#ef6a62"/><stop offset="1" stop-color="#c03a34"/>
+                </linearGradient>
+                <linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#d99a26"/>
+                </linearGradient>
+                <radialGradient id="lightGrad" cx="0.5" cy="0.5" r="0.5">
+                  <stop offset="0" stop-color="#fff3c4"/><stop offset="0.55" stop-color="#ffd97a" stop-opacity="0.85"/>
+                  <stop offset="1" stop-color="#ffd97a" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <g class="gift-bob">
+                <ellipse class="inner-light" cx="140" cy="112" rx="105" ry="52" fill="url(#lightGrad)"/>
+                <!-- corps du cadeau -->
+                <rect x="52" y="118" width="176" height="122" rx="12" fill="url(#boxGrad)"/>
+                <rect x="52" y="118" width="176" height="122" rx="12" fill="none" stroke="rgba(0,0,0,0.18)" stroke-width="2"/>
+                <rect x="124" y="118" width="32" height="122" fill="url(#goldGrad)"/>
+                <circle cx="84" cy="152" r="5" fill="#ffd97a" opacity="0.75"/>
+                <circle cx="198" cy="176" r="5" fill="#ffd97a" opacity="0.75"/>
+                <circle cx="90" cy="208" r="5" fill="#ffd97a" opacity="0.6"/>
+                <circle cx="192" cy="140" r="4" fill="#fff3c4" opacity="0.8"/>
+                <!-- couvercle + nœud -->
+                <g class="lid">
+                  <rect x="40" y="86" width="200" height="40" rx="10" fill="url(#lidGrad)"/>
+                  <rect x="40" y="86" width="200" height="40" rx="10" fill="none" stroke="rgba(0,0,0,0.18)" stroke-width="2"/>
+                  <rect x="124" y="86" width="32" height="40" fill="url(#goldGrad)"/>
+                  <path d="M140 84 C104 44 62 52 66 74 C69 92 108 92 140 84 Z" fill="url(#goldGrad)" stroke="rgba(138,90,8,0.45)" stroke-width="2"/>
+                  <path d="M140 84 C176 44 218 52 214 74 C211 92 172 92 140 84 Z" fill="url(#goldGrad)" stroke="rgba(138,90,8,0.45)" stroke-width="2"/>
+                  <path d="M132 88 L112 118 L130 114 L138 126 L142 92 Z" fill="url(#goldGrad)" opacity="0.92"/>
+                  <path d="M148 88 L168 118 L150 114 L142 126 L138 92 Z" fill="url(#goldGrad)" opacity="0.92"/>
+                  <circle cx="140" cy="84" r="13" fill="url(#goldGrad)" stroke="rgba(138,90,8,0.5)" stroke-width="2"/>
+                </g>
+              </g>
+            </svg>
+          </button>
+          <div class="gift-shadow" aria-hidden="true"></div>
+        </div>
+
+        <button class="open-btn" id="openBtn" type="button">🎁&nbsp; Ouvrir mon cadeau</button>
+        <p class="hint">Touche le cadeau pour découvrir ce qu'il contient…</p>
+      </section>
+
+      <!-- ===== Scène 2 : la carte de vœux ===== -->
+      <section class="scene-card" id="sceneCard" hidden aria-label="Carte de vœux de Christian">
+        <article class="card">
+          <div class="medallion">
+            <img src="data:image/jpeg;base64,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" alt="Photo de Christian ADIKPETO" width="118" height="118" />
+          </div>
+          <h2 class="script" id="cardTitle">Joyeux Noël&nbsp;!</h2>
+          <p class="message" id="cardMessage">
+            En cette fin d'année, je voulais simplement te dire merci&nbsp;: merci pour ta présence,
+            tes sourires et tous les moments partagés en 2026. Que Noël remplisse ta maison de paix,
+            de santé et de joie, entouré de ceux que tu aimes.
+          </p>
+
+          <div class="ornament" aria-hidden="true"><span>✦ ✦ ✦</span></div>
+
+          <h3 class="newyear">Bonne année <strong>2027</strong>&nbsp;!</h3>
+          <p class="message">
+            Pour 2027, je te souhaite des projets qui aboutissent, des portes qui s'ouvrent
+            et beaucoup de raisons de sourire, chaque jour.
+          </p>
+
+          <div id="countdownBlock">
+            <p class="countdown-label">Plus que… avant la nouvelle année <br />(heure de Cotonou)</p>
+            <div class="countdown" role="timer" aria-label="Compte à rebours jusqu'au 1er janvier 2027">
+              <div class="cd-cell"><span class="cd-num" id="cdDays">–</span><span class="cd-unit">Jours</span></div>
+              <div class="cd-cell"><span class="cd-num" id="cdHours">–</span><span class="cd-unit">Heures</span></div>
+              <div class="cd-cell"><span class="cd-num" id="cdMins">–</span><span class="cd-unit">Minutes</span></div>
+              <div class="cd-cell"><span class="cd-num" id="cdSecs">–</span><span class="cd-unit">Secondes</span></div>
+            </div>
+          </div>
+          <p class="cd-done" id="cdDone" hidden>🎉 Nous y sommes&nbsp;: très belle année 2027&nbsp;!</p>
+
+          <div class="signature">
+            <div class="sig-script">Christian</div>
+            <div class="sig-name">Christian ADIKPETO</div>
+          </div>
+
+          <div class="card-actions">
+            <button class="btn-solid" id="fireworksBtn" type="button">✨ Encore des feux d'artifice</button>
+            <button class="btn-ghost" id="musicBtn" type="button" aria-pressed="true">🔊 Musique : activée</button>
+            <button class="btn-ghost" id="replayBtn" type="button">↺ Revoir l'animation</button>
+          </div>
+        </article>
+        <p class="sky-hint">Psst… touche le ciel pour lancer un feu d'artifice 🎆</p>
+      </section>
+
+      <!-- ===== Panneau de personnalisation ===== -->
+      <details class="personalize" id="personalize">
+        <summary>Personnaliser pour un contact</summary>
+        <div class="body">
+          <p id="personalizeIntro">
+            Écris le prénom de ton contact&nbsp;: son lien personnalisé se génère tout seul,
+            prêt à copier ou à partager. Il verra son prénom dès l'ouverture de la page.
+          </p>
+          <label for="nameInput">Prénom du contact</label>
+          <input id="nameInput" type="text" maxlength="30" placeholder="Ex. : Dorcas" autocomplete="off" />
+          <code class="suffix-chip" id="suffixChip">?pour=Prénom</code>
+          <div class="row">
+            <button class="btn-gold" id="copyBtn" type="button">Copier le lien personnalisé</button>
+            <button class="btn-outline" id="shareBtn" type="button" hidden>Partager…</button>
+            <button class="btn-outline" id="previewBtn" type="button">Voir l'aperçu avec ce prénom</button>
+          </div>
+          <p class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></p>
+        </div>
+      </details>
+    </main>
+
+    <footer>Fait avec le <span class="heart">♥</span> à Cotonou — Noël 2026</footer>
+
+    <canvas id="fx" aria-hidden="true"></canvas>
+
+    <script>
+      (function () {
+        "use strict";
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        /* ---------- prénom depuis l'URL (?pour= ou ?prenom=) ---------- */
+        function cleanName(raw) {
+          if (!raw) return "";
+          var s = String(raw).replace(/[<>&"'`\\\/]/g, " ").replace(/\s+/g, " ").trim();
+          if (s.length > 30) s = s.slice(0, 30).trim();
+          if (!s) return "";
+          return s.charAt(0).toUpperCase() + s.slice(1);
+        }
+        var params = new URLSearchParams(window.location.search);
+        var currentName = cleanName(params.get("pour") || params.get("prenom") || "");
+
+        var greeting = document.getElementById("greeting");
+        var cardTitle = document.getElementById("cardTitle");
+        function applyName(name) {
+          currentName = name;
+          greeting.textContent = "";
+          greeting.appendChild(document.createTextNode("Christian t'a préparé un cadeau"));
+          if (name) {
+            greeting.appendChild(document.createTextNode(", "));
+            var span = document.createElement("span");
+            span.className = "name";
+            span.textContent = name;
+            greeting.appendChild(span);
+          }
+          cardTitle.textContent = "";
+          cardTitle.appendChild(document.createTextNode("Joyeux Noël"));
+          if (name) {
+            cardTitle.appendChild(document.createTextNode(", "));
+            var span2 = document.createElement("span");
+            span2.className = "name";
+            span2.textContent = name;
+            cardTitle.appendChild(span2);
+          }
+          cardTitle.appendChild(document.createTextNode(" !"));
+          document.title = name
+            ? "Un cadeau pour " + name + " — Vœux de Christian"
+            : "Vœux de Christian — Joyeux Noël et Bonne année 2027";
+        }
+        applyName(currentName);
+
+        /* ---------- guirlande de lumières ---------- */
+        var garland = document.getElementById("garlandSvg");
+        var bulbColors = ["#f2c14e", "#e0564f", "#2e9e6b", "#fff3c4"];
+        function buildGarland() {
+          var NS = "http://www.w3.org/2000/svg";
+          var swags = [
+            { x0: -20, x1: 500, sag: 78 },
+            { x0: 460, x1: 980, sag: 92 },
+            { x0: 940, x1: 1460, sag: 78 }
+          ];
+          swags.forEach(function (sw, si) {
+            var midX = (sw.x0 + sw.x1) / 2;
+            var path = document.createElementNS(NS, "path");
+            path.setAttribute("d", "M" + sw.x0 + " -4 Q" + midX + " " + (sw.sag * 2) + " " + sw.x1 + " -4");
+            path.setAttribute("fill", "none");
+            path.setAttribute("stroke", "rgba(255,243,196,0.35)");
+            path.setAttribute("stroke-width", "2.5");
+            garland.appendChild(path);
+            var count = 13;
+            for (var i = 1; i < count; i++) {
+              var t = i / count;
+              var x = (1 - t) * (1 - t) * sw.x0 + 2 * (1 - t) * t * midX + t * t * sw.x1;
+              var y = (1 - t) * (1 - t) * -4 + 2 * (1 - t) * t * (sw.sag * 2) + t * t * -4;
+              var color = bulbColors[(i + si) % bulbColors.length];
+              var halo = document.createElementNS(NS, "circle");
+              halo.setAttribute("cx", x); halo.setAttribute("cy", y + 11);
+              halo.setAttribute("r", 13); halo.setAttribute("fill", color); halo.setAttribute("opacity", "0.22");
+              halo.setAttribute("class", "bulb");
+              halo.style.animationDelay = ((i * 0.23 + si * 0.4) % 1.9) + "s";
+              garland.appendChild(halo);
+              var socket = document.createElementNS(NS, "rect");
+              socket.setAttribute("x", x - 3); socket.setAttribute("y", y - 1);
+              socket.setAttribute("width", 6); socket.setAttribute("height", 7);
+              socket.setAttribute("rx", 2); socket.setAttribute("fill", "#3a2c14");
+              garland.appendChild(socket);
+              var bulb = document.createElementNS(NS, "circle");
+              bulb.setAttribute("cx", x); bulb.setAttribute("cy", y + 11);
+              bulb.setAttribute("r", 6.5); bulb.setAttribute("fill", color);
+              bulb.setAttribute("class", "bulb");
+              bulb.style.animationDelay = ((i * 0.23 + si * 0.4) % 1.9) + "s";
+              garland.appendChild(bulb);
+            }
+          });
+        }
+        buildGarland();
+
+        /* ---------- bokeh + poussière d'or ---------- */
+        if (!reduced) {
+          var bokeh = document.getElementById("bokeh");
+          var bokehColors = ["rgba(242,193,78,0.5)", "rgba(224,86,79,0.4)", "rgba(46,158,107,0.38)", "rgba(255,243,196,0.45)"];
+          for (var b = 0; b < 16; b++) {
+            var dot = document.createElement("i");
+            var size = 14 + Math.random() * 54;
+            dot.style.width = dot.style.height = size + "px";
+            dot.style.left = Math.random() * 88 + "%";
+            dot.style.top = Math.random() * 82 + "%";
+            dot.style.background = "radial-gradient(circle, " + bokehColors[b % 4] + ", transparent 70%)";
+            dot.style.animationDelay = (Math.random() * 6) + "s";
+            bokeh.appendChild(dot);
+          }
+          var dust = document.getElementById("goldDust");
+          for (var d = 0; d < 34; d++) {
+            var flake = document.createElement("i");
+            var fs = 5 + Math.random() * 9;
+            flake.style.width = flake.style.height = fs + "px";
+            flake.style.left = Math.random() * 100 + "%";
+            flake.style.animationDuration = 9 + Math.random() * 12 + "s";
+            flake.style.animationDelay = -Math.random() * 16 + "s";
+            dust.appendChild(flake);
+          }
+        }
+
+        /* ---------- feux d'artifice ---------- */
+        var canvas = document.getElementById("fx");
+        var ctx = canvas.getContext("2d");
+        var W = 0, H = 0;
+        function resize() {
+          var dpr = Math.min(window.devicePixelRatio || 1, 2);
+          W = window.innerWidth; H = window.innerHeight;
+          canvas.width = W * dpr; canvas.height = H * dpr;
+          canvas.style.width = W + "px"; canvas.style.height = H + "px";
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        resize();
+        window.addEventListener("resize", resize);
+
+        var rockets = [], sparks = [], rafId = null;
+        var fireColors = ["#ffd97a", "#f2c14e", "#e0564f", "#3ecf8e", "#fff3c4", "#ff9e7a"];
+        function launch(tx) {
+          if (reduced) return;
+          rockets.push({
+            x: tx != null ? tx : W * (0.15 + Math.random() * 0.7),
+            y: H + 6,
+            vy: -(H * 0.013 + Math.random() * H * 0.004),
+            targetY: H * (0.14 + Math.random() * 0.3),
+            color: fireColors[Math.floor(Math.random() * fireColors.length)]
+          });
+          startLoop();
+        }
+        function explode(x, y, color) {
+          var n = 70 + Math.floor(Math.random() * 40);
+          for (var i = 0; i < n; i++) {
+            var angle = (Math.PI * 2 * i) / n + Math.random() * 0.12;
+            var speed = 1.6 + Math.random() * 3.6;
+            sparks.push({
+              x: x, y: y,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed,
+              life: 1,
+              decay: 0.008 + Math.random() * 0.01,
+              color: Math.random() < 0.22 ? "#fff3c4" : color,
+              r: 1.4 + Math.random() * 1.8
+            });
+          }
+        }
+        function tick() {
+          ctx.clearRect(0, 0, W, H);
+          rockets = rockets.filter(function (r) {
+            r.y += r.vy; r.vy += 0.05;
+            ctx.beginPath();
+            ctx.arc(r.x, r.y, 2.6, 0, Math.PI * 2);
+            ctx.fillStyle = r.color;
+            ctx.fill();
+            if (r.y <= r.targetY || r.vy >= -1) { explode(r.x, r.y, r.color); return false; }
+            return true;
+          });
+          sparks = sparks.filter(function (s) {
+            s.x += s.vx; s.y += s.vy;
+            s.vx *= 0.985; s.vy = s.vy * 0.985 + 0.045;
+            s.life -= s.decay;
+            if (s.life <= 0) return false;
+            ctx.globalAlpha = Math.max(s.life, 0);
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.fillStyle = s.color;
+            ctx.fill();
+            return true;
+          });
+          ctx.globalAlpha = 1;
+          if (rockets.length || sparks.length) {
+            rafId = requestAnimationFrame(tick);
+          } else {
+            rafId = null;
+            ctx.clearRect(0, 0, W, H);
+          }
+        }
+        function startLoop() { if (rafId == null) rafId = requestAnimationFrame(tick); }
+        function volley(count) {
+          for (var i = 0; i < count; i++) {
+            (function (delay) { setTimeout(function () { launch(); }, delay); })(i * 260);
+          }
+        }
+
+        /* ---------- ouverture du cadeau ---------- */
+        var sceneGift = document.getElementById("sceneGift");
+        var sceneCard = document.getElementById("sceneCard");
+        var giftWrap = document.getElementById("giftWrap");
+        var opened = false, ambientTimer = null;
+
+        function burstStars() {
+          if (reduced) return;
+          var glyphs = ["✦", "★", "✧", "♥"];
+          for (var i = 0; i < 22; i++) {
+            var star = document.createElement("span");
+            star.className = "burst-star";
+            star.textContent = glyphs[i % glyphs.length];
+            star.style.fontSize = 13 + Math.random() * 20 + "px";
+            if (i % 5 === 3) star.style.color = "#ff9e7a";
+            if (i % 7 === 5) star.style.color = "#3ecf8e";
+            giftWrap.appendChild(star);
+            var angle = Math.random() * Math.PI * 2;
+            var dist = 90 + Math.random() * 150;
+            var dx = Math.cos(angle) * dist;
+            var dy = Math.sin(angle) * dist - 70;
+            var anim = star.animate([
+              { transform: "translate(-50%,-50%) scale(0.4) rotate(0deg)", opacity: 1 },
+              { transform: "translate(calc(-50% + " + dx + "px), calc(-50% + " + dy + "px)) scale(1.15) rotate(" + (Math.random() * 260 - 130) + "deg)", opacity: 0 }
+            ], { duration: 1150 + Math.random() * 550, easing: "cubic-bezier(0.15,0.8,0.35,1)" });
+            (function (el, a) { a.onfinish = function () { el.remove(); }; })(star, anim);
+          }
+        }
+
+        /* ---------- musique : boîte à musique « Vive le vent » ---------- */
+        var audioCtx = null, masterGain = null, musicOn = true, musicTimer = null;
+        var NOTE = { C: 523.25, D: 587.33, E: 659.25, F: 698.46, G: 783.99 };
+        var MELODY = [
+          ["E",1],["E",1],["E",2],["E",1],["E",1],["E",2],
+          ["E",1],["G",1],["C",1.5],["D",0.5],["E",3],[null,1],
+          ["F",1],["F",1],["F",1],["F",1],["F",1],["E",1],["E",1],["E",1],
+          ["E",1],["D",1],["D",1],["E",1],["D",2],["G",2],
+          ["E",1],["E",1],["E",2],["E",1],["E",1],["E",2],
+          ["E",1],["G",1],["C",1.5],["D",0.5],["E",3],[null,1],
+          ["F",1],["F",1],["F",1],["F",1],["F",1],["E",1],["E",1],["E",1],
+          ["G",1],["G",1],["F",1],["D",1],["C",4]
+        ];
+        function playNote(freq, at, dur) {
+          var osc = audioCtx.createOscillator();
+          var harm = audioCtx.createOscillator();
+          var gain = audioCtx.createGain();
+          var harmGain = audioCtx.createGain();
+          osc.type = "sine"; osc.frequency.value = freq;
+          harm.type = "sine"; harm.frequency.value = freq * 3;
+          harmGain.gain.value = 0.12;
+          gain.gain.setValueAtTime(0, at);
+          gain.gain.linearRampToValueAtTime(0.5, at + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.0001, at + Math.max(dur, 0.9));
+          osc.connect(gain); harm.connect(harmGain); harmGain.connect(gain);
+          gain.connect(masterGain);
+          osc.start(at); harm.start(at);
+          osc.stop(at + Math.max(dur, 0.9) + 0.1);
+          harm.stop(at + Math.max(dur, 0.9) + 0.1);
+        }
+        function scheduleMelody() {
+          if (!audioCtx || !musicOn) return;
+          var beat = 0.34;
+          var t = audioCtx.currentTime + 0.08;
+          MELODY.forEach(function (item) {
+            if (item[0]) playNote(NOTE[item[0]], t, item[1] * beat);
+            t += item[1] * beat;
+          });
+          var totalMs = (t - audioCtx.currentTime) * 1000 + 1400;
+          musicTimer = setTimeout(scheduleMelody, totalMs);
+        }
+        function startMusic() {
+          try {
+            if (!audioCtx) {
+              var AC = window.AudioContext || window.webkitAudioContext;
+              if (!AC) return;
+              audioCtx = new AC();
+              masterGain = audioCtx.createGain();
+              masterGain.gain.value = 0.32;
+              var filter = audioCtx.createBiquadFilter();
+              filter.type = "lowpass"; filter.frequency.value = 5200;
+              masterGain.connect(filter); filter.connect(audioCtx.destination);
+            }
+            if (audioCtx.state === "suspended") audioCtx.resume();
+            if (musicOn && !musicTimer) scheduleMelody();
+          } catch (err) { /* la musique est un bonus, jamais un blocage */ }
+        }
+        var musicBtn = document.getElementById("musicBtn");
+        musicBtn.addEventListener("click", function () {
+          musicOn = !musicOn;
+          musicBtn.setAttribute("aria-pressed", String(musicOn));
+          musicBtn.textContent = musicOn ? "🔊 Musique : activée" : "🔇 Musique : coupée";
+          if (musicOn) {
+            startMusic();
+          } else {
+            if (musicTimer) { clearTimeout(musicTimer); musicTimer = null; }
+            if (audioCtx) audioCtx.suspend();
+          }
+        });
+
+        function openGift() {
+          if (opened) return;
+          opened = true;
+          startMusic();
+          sceneGift.classList.add("opening");
+          burstStars();
+          volley(5);
+          setTimeout(function () {
+            sceneCard.hidden = false;
+            requestAnimationFrame(function () { sceneCard.classList.add("show"); });
+            setTimeout(function () {
+              sceneCard.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+            }, reduced ? 0 : 350);
+          }, reduced ? 60 : 780);
+          if (!reduced) {
+            ambientTimer = setInterval(function () {
+              if (!document.hidden && opened) launch();
+            }, 5200);
+          }
+        }
+        document.getElementById("giftBtn").addEventListener("click", openGift);
+        document.getElementById("openBtn").addEventListener("click", openGift);
+        document.getElementById("fireworksBtn").addEventListener("click", function () { volley(4); });
+
+        document.getElementById("replayBtn").addEventListener("click", function () {
+          opened = false;
+          if (ambientTimer) { clearInterval(ambientTimer); ambientTimer = null; }
+          sceneCard.classList.remove("show");
+          sceneCard.hidden = true;
+          sceneGift.classList.remove("opening");
+          window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+          document.getElementById("openBtn").focus({ preventScroll: true });
+        });
+
+        /* toucher le ciel = un feu d'artifice */
+        document.addEventListener("pointerdown", function (e) {
+          if (!opened || reduced) return;
+          if (e.target.closest("button, details, input, a, summary, .card")) return;
+          launch(e.clientX);
+        });
+
+        /* ---------- compte à rebours vers 2027 (Cotonou, UTC+1) ---------- */
+        var target = Date.UTC(2026, 11, 31, 23, 0, 0); // 1er janv. 2027, 00h00 à Cotonou
+        var cdDays = document.getElementById("cdDays");
+        var cdHours = document.getElementById("cdHours");
+        var cdMins = document.getElementById("cdMins");
+        var cdSecs = document.getElementById("cdSecs");
+        var celebrated = false;
+        function pad(n) { return (n < 10 ? "0" : "") + n; }
+        function updateCountdown() {
+          var diff = target - Date.now();
+          if (diff <= 0) {
+            document.getElementById("countdownBlock").hidden = true;
+            document.getElementById("cdDone").hidden = false;
+            if (!celebrated && opened) { celebrated = true; volley(8); }
+            return;
+          }
+          var totalSecs = Math.floor(diff / 1000);
+          cdDays.textContent = Math.floor(totalSecs / 86400);
+          cdHours.textContent = pad(Math.floor((totalSecs % 86400) / 3600));
+          cdMins.textContent = pad(Math.floor((totalSecs % 3600) / 60));
+          cdSecs.textContent = pad(totalSecs % 60);
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        /* ---------- panneau de personnalisation ---------- */
+        var nameInput = document.getElementById("nameInput");
+        var suffixChip = document.getElementById("suffixChip");
+        var copyFeedback = document.getElementById("copyFeedback");
+        var copyBtn = document.getElementById("copyBtn");
+        var shareBtn = document.getElementById("shareBtn");
+        if (currentName) nameInput.value = currentName;
+
+        /* Lien complet depuis l'adresse actuelle de la page publiée ;
+           repli manuel seulement si l'adresse est manifestement interne. */
+        function pageBaseUrl() {
+          var loc = window.location;
+          var host = (loc.hostname || "").toLowerCase();
+          var internal =
+            !host ||
+            host === "localhost" ||
+            host.indexOf("127.") === 0 ||
+            host.slice(-8) === ".invalid" ||
+            loc.pathname.indexOf("hatch-audit") !== -1;
+          if (internal || (loc.protocol !== "http:" && loc.protocol !== "https:")) return null;
+          return loc.origin + loc.pathname;
+        }
+        var baseUrl = pageBaseUrl();
+        function linkFor(name) {
+          var suffix = "?pour=" + encodeURIComponent(name || "Prénom");
+          return baseUrl ? baseUrl + suffix : suffix;
+        }
+        if (!baseUrl) {
+          document.getElementById("personalizeIntro").textContent =
+            "Écris le prénom de ton contact, puis ajoute la partie ci-dessous à la fin du lien " +
+            "que tu lui partages : il verra son prénom dès l'ouverture de la page.";
+          copyBtn.textContent = "Copier la partie à ajouter au lien";
+        } else if (navigator.share) {
+          shareBtn.hidden = false;
+        }
+        function refreshChip() {
+          suffixChip.textContent = linkFor(cleanName(nameInput.value));
+          copyFeedback.textContent = "";
+        }
+        nameInput.addEventListener("input", refreshChip);
+        refreshChip();
+
+        shareBtn.addEventListener("click", function () {
+          var name = cleanName(nameInput.value);
+          if (!name) {
+            copyFeedback.textContent = "Écris d'abord le prénom de ton contact 🙂";
+            nameInput.focus();
+            return;
+          }
+          navigator.share({
+            title: "Vœux de Christian",
+            text: "🎁 " + name + ", Christian t'a préparé un cadeau de Noël ! Ouvre-le ici :",
+            url: linkFor(name)
+          }).catch(function () { /* partage annulé : rien à signaler */ });
+        });
+
+        copyBtn.addEventListener("click", function () {
+          var name = cleanName(nameInput.value);
+          if (!name) {
+            copyFeedback.textContent = "Écris d'abord le prénom de ton contact 🙂";
+            nameInput.focus();
+            return;
+          }
+          var text = linkFor(name);
+          function done() {
+            copyFeedback.textContent = baseUrl
+              ? "Copié ! Envoie ce lien à " + name + ", il est prêt 🎁"
+              : "Copié ! Colle « " + text + " » à la fin du lien que tu partages à " + name + ".";
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text, done); });
+          } else {
+            fallbackCopy(text, done);
+          }
+        });
+        function fallbackCopy(text, done) {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); done(); }
+          catch (err) { copyFeedback.textContent = "Copie ce texte à la main : " + text; }
+          ta.remove();
+        }
+
+        document.getElementById("previewBtn").addEventListener("click", function () {
+          var name = cleanName(nameInput.value);
+          if (!name) {
+            copyFeedback.textContent = "Écris d'abord le prénom de ton contact 🙂";
+            nameInput.focus();
+            return;
+          }
+          applyName(name);
+          if (opened) document.getElementById("replayBtn").click();
+          window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+        });
+      })();
+    </script>
+  </body>
+</html>
